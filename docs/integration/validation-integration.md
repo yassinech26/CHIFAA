@@ -1,5 +1,13 @@
 # Recette de l'intégration E1/E2/E3
 
+Nouvelle vérification préalable à fusion le 5 décembre 2026 : les 98 tests
+backend et les 37 tests Android autonomes réussissent. La fixture de migration
+B2 utilise désormais UTC, afin de rester correcte autour de minuit local.
+Une base persistante de démonstration neuve a été créée et contrôlée : huit
+migrations, trente organisations fictives, zéro utilisatrice et zéro message
+avant le premier démarrage du profil `demo-seed`. Aucun import E3.
+Voir [la décision de livraison sur base neuve](decision-demo.md).
+
 Recette locale des 3 et 4 décembre 2026, finalisation HTTPS le 4 décembre.
 Branche `codex/integration-e1-e2-e3`, basée sur la PR #6 (`642966b`) et la branche
 E3 `feature/directory` (`1341d88`). Toutes les identités et données de recette

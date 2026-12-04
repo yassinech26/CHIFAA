@@ -25,3 +25,5 @@ local.properties
 *-integration-error.log
 /backend/*tests.log
 /backend/verification-final.log
+/backend/merge-verification.log
+__pycache__/

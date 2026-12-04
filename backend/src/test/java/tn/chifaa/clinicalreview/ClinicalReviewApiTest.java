@@ -209,7 +209,7 @@ class ClinicalReviewApiTest extends PostgresJwtTest {
                 insert into legacy_b2.kb_items(content_id,title,topic,language,content_text,source_type,source_reference,
                     content_version,approval_status,clinical_reviewer,review_date)
                 values ('KB-0042','Exemple','Accueil','French','Texte','Test A','Source','v2.0','Clinically approved',
-                        'TEST-01',current_date), ('KB-0314','Ancienne','Accueil','French','Ancien','Test A','Source',
+                        'TEST-01',(current_timestamp at time zone 'UTC')::date), ('KB-0314','Ancienne','Accueil','French','Ancien','Test A','Source',
                         'v1.0','Retired',null,null)
                 """);
         db.update("update legacy_b2.kb_items set superseded_by='KB-0042' where content_id='KB-0314'");
