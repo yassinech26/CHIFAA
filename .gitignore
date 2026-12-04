@@ -13,3 +13,15 @@
 .externalNativeBuild
 .cxx
 local.properties
+/.env
+/.env.*
+!/.env.example
+/backend/target/
+*.apk
+*.jks
+*.keystore
+*.p12
+*-integration.log
+*-integration-error.log
+/backend/*tests.log
+/backend/verification-final.log

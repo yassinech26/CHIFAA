@@ -26,6 +26,8 @@ public final class SafetySession {
         }
     }
     static volatile Connection current;
+    public static boolean isOpen() { return current != null; }
+    public static String role() { Connection connection=current; return connection==null?null:connection.role; }
     static final Set<Runnable> observers = new CopyOnWriteArraySet<>();
 
     public static void open(String baseUrl, String staffToken) {

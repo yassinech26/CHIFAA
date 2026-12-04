@@ -1,3 +1,5 @@
+> Intégration E1/E2/E3 : consulter [le guide commun](../docs/integration/e1-e2-e3.md) pour le démarrage et la migration. Les comptes staff natifs utilisent désormais leur propre jeton opaque.
+
 # CHIFAA · Parcours utilisatrice
 
 Ce module Maven sert les écrans Android de l’étudiant 1. Le schéma détaillé des pages 6 à 10 et 17 du PDF, la répartition de `app/AGENT.md` et le parcours de `app/promptEtud1.txt` déterminent les tables, les droits et les écrans.
@@ -135,7 +137,7 @@ Depuis `backend`, lancer `mvn test` avec Maven et un JDK 17 ou ultérieur. JUnit
 
 ## Intégrer la migration
 
-1. Appliquer d’abord la migration d’E3 qui fournit `staff.staff_id` (`varchar(10)`, clé primaire). La fixture de test ne fait pas partie des ressources de l’application.
+1. Sur une base d’intégration neuve, V004 crée les tables du personnel et des organisations avant les migrations M4/M5. Les anciennes migrations E3 V1/V2 restent hors du schéma public intégré. Les fixtures sont réservées aux tests.
 2. Renseigner les propriétés Flyway `flyway.placeholders.at044Source1` à `flyway.placeholders.at044Source5` avec les cinq libellés distincts du catalogue AT-044 v0.5. Doubler toute apostrophe simple dans ces paramètres de migration SQL. Le PDF indique leur nombre mais ne les énumère pas. Les valeurs de test ne doivent pas servir à initialiser la base de l’équipe.
 3. Pour appliquer uniquement le lot M4, utiliser la cible Flyway `2026112401`. Pour appliquer également M5, fournir les dépendances et propriétés de la section M5 ci-dessous. Depuis `backend`, lancer `flyway -locations=filesystem:src/main/resources/db/migration migrate`, puis `flyway validate` avec la même configuration et le même emplacement de migrations.
 
@@ -143,7 +145,7 @@ Depuis `backend`, lancer `mvn test` avec Maven et un JDK 17 ou ultérieur. JUnit
 
 Depuis `backend`, fournir à Spring Boot les paramètres de connexion PostgreSQL (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`). Configurer les cinq libellés ci-dessus sous `spring.flyway.placeholders.at044Source1` à `spring.flyway.placeholders.at044Source5` dans la configuration locale de Spring. Flyway doit retrouver au démarrage toutes les migrations de l’équipe déjà appliquées, y compris celle de `staff`.
 
-Les routes patient utilisent le registre de sessions OTP E1 et le Bearer opaque renvoyé par `POST /api/auth/verify`. Fournir les deux clés privées distinctes `CHIFAA_PHONE_KEY` et `CHIFAA_LOOKUP_KEY` (32 octets chacune, en Base64). Pour les routes du personnel, configurer `CHIFAA_JWT_ISSUER_URI` et `CHIFAA_JWT_AUDIENCE`. Exposer le serveur via HTTPS.
+Les routes patient utilisent le registre de sessions OTP E1 et le Bearer opaque renvoyé par `POST /api/auth/verify`. Fournir les deux clés privées distinctes `CHIFAA_PHONE_KEY` et `CHIFAA_LOOKUP_KEY` (32 octets chacune, en Base64). Le personnel se connecte par `POST /api/staff/login`. Un émetteur JWT externe reste optionnel, avec les propriétés Spring standard `spring.security.oauth2.resourceserver.jwt.issuer-uri` et `audiences`. Exposer le serveur via HTTPS.
 
 ## Utiliser les routes
 

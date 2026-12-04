@@ -51,6 +51,14 @@
         <activity android:name=".patient.ManageConsentsActivity" android:exported="false" android:theme="@style/PatientTheme" />
         <activity android:name=".patient.ExportDataActivity" android:exported="false" android:theme="@style/PatientTheme" />
         <activity android:name=".patient.DeleteAccountRequestActivity" android:exported="false" android:theme="@style/PatientTheme" />
+        <activity android:name=".directory.DirectoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".directory.DirectoryDetailsActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".admin.directory.AdminDirectoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".admin.directory.AddOrganisationActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".admin.directory.EditOrganisationActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".admin.directory.OrganisationVerificationActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".staff.StaffLoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".staff.StaffHomeActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

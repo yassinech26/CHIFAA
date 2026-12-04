@@ -98,6 +98,13 @@ final class MessageAdapter extends BaseAdapter {
             source.setOnClickListener(v -> screen.openReference(id));
             if (!references.containsKey(id) && !loading.containsKey(id)) fetch(id);
         }
+        if(ai && "Directory".equals(message.replyKind)) {
+            source.setVisibility(View.VISIBLE);
+            source.setText(R.string.e3_directory);
+            source.setEnabled(interactive);
+            source.setOnClickListener(v -> screen.startActivity(new android.content.Intent(screen,
+                    com.example.chifaaapp.directory.DirectoryActivity.class)));
+        }
         Button rate = row.findViewById(R.id.chat_rate);
         rate.setVisibility(ai ? View.VISIBLE : View.GONE);
         rate.setText(message.userFeedback == null ? screen.getString(R.string.chat_rate)

@@ -24,6 +24,7 @@ import java.util.UUID;
 import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
+@com.example.chifaaapp.RequiresLiveBackend
 public class E1JourneyTest {
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
     private JsonObject fixture;

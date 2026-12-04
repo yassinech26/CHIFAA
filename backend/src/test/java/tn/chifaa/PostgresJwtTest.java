@@ -31,6 +31,8 @@ import java.util.Date;
 
 @SpringBootTest(properties = {
     "CHIFAA_JWT_ISSUER_URI=https://issuer.test", "CHIFAA_JWT_AUDIENCE=chifaa-test",
+    "spring.security.oauth2.resourceserver.jwt.issuer-uri=https://issuer.test",
+    "spring.security.oauth2.resourceserver.jwt.audiences=chifaa-test",
     "spring.flyway.locations=classpath:fixture,classpath:db/migration",
     "spring.flyway.placeholders.at044Source1=Test A", "spring.flyway.placeholders.at044Source2=Test B",
     "spring.flyway.placeholders.at044Source3=Test C", "spring.flyway.placeholders.at044Source4=Test D",

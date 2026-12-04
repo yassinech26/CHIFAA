@@ -1,0 +1,203 @@
+openapi: 3.0.3
+info:
+  title: CHIFAA integrated staff and directory
+  version: 1.0.0
+  description: >-
+    Native staff sessions are distinct from E1 patient sessions. Server-side database
+    roles authorize every administrative operation. Directory categories remain the
+    provisional E3 vocabulary pending AT-032. See docs/integration/e1-e2-e3.md.
+servers:
+  - url: https://localhost:8443
+paths:
+  /api/staff/login:
+    post:
+      summary: Authenticate an active staff account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: {type: string, maxLength: 100}
+                password: {type: string, format: password, maxLength: 72}
+                otp: {type: string, pattern: '^[0-9]{6}$', description: Required when MFA is enabled}
+      responses:
+        '200':
+          description: Opaque token valid for 30 minutes; no JWT claims
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: {type: string}
+                  staffId: {type: string}
+                  role: {type: string}
+                  expiresAt: {type: string, format: date-time}
+        '400': {description: Invalid input}
+        '401': {description: Invalid credentials, inactive account, missing or replayed MFA code}
+        '429': {description: Rate or session limit exceeded}
+  /api/staff/logout:
+    post:
+      security: [{staffBearer: []}]
+      responses:
+        '204': {description: Opaque staff token revoked}
+        '401': {description: Invalid or expired session}
+  /api/organisations:
+    get:
+      summary: Public directory, searchable and paginated
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 180}}
+        - {name: governorate, in: query, schema: {type: string}, description: ISO Tunisia governorate code}
+        - {name: category, in: query, schema: {type: string}, description: Provisional E3 service category}
+        - {name: page, in: query, schema: {type: integer, minimum: 0, maximum: 1000, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 25}}
+      responses:
+        '200':
+          description: Directory page
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        '400': {description: Invalid pagination or filter}
+  /api/organisations/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/organisationId'}
+    get:
+      responses:
+        '200':
+          description: Public organisation detail
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Organisation'}
+        '404': {description: Unknown organisation}
+  /api/admin/organisations:
+    get:
+      security: [{staffBearer: []}]
+      description: Content team or Admin
+      parameters:
+        - {name: page, in: query, schema: {type: integer, default: 0}}
+        - {name: size, in: query, schema: {type: integer, default: 25}}
+        - {name: stale, in: query, schema: {type: boolean, default: false}}
+      responses:
+        '200':
+          description: Administrative page
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+    post:
+      security: [{staffBearer: []}]
+      description: Content team or Admin; creation is audited
+      requestBody: {$ref: '#/components/requestBodies/Organisation'}
+      responses:
+        '201': {description: Organisation created; verification required}
+        '400': {description: Invalid values}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+  /api/admin/organisations/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/organisationId'}
+    patch:
+      security: [{staffBearer: []}]
+      description: Full editable object required; resets previous verification; Content team or Admin
+      requestBody: {$ref: '#/components/requestBodies/Organisation'}
+      responses:
+        '200': {description: Updated and audited}
+        '400': {description: Invalid values}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+        '404': {description: Unknown organisation}
+  /api/admin/organisations/{id}/verify:
+    parameters:
+      - {$ref: '#/components/parameters/organisationId'}
+    post:
+      security: [{staffBearer: []}]
+      description: Content team or Admin; UTC verification date and method recorded
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method]
+              properties:
+                method: {type: string, minLength: 1, maxLength: 120}
+      responses:
+        '200': {description: Verified and audited}
+        '400': {description: Invalid method}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+        '404': {description: Unknown organisation}
+  /api/admin/organisations/statistics:
+    get:
+      security: [{staffBearer: []}]
+      responses:
+        '200': {description: Content team or Admin; organisations and due counts}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+  /api/admin/safety-events/statistics:
+    get:
+      security: [{staffBearer: []}]
+      description: Safety reviewer only; null for a status containing fewer than five distinct users
+      responses:
+        '200': {description: Object with Open, In progress, Resolved and Closed counts or null}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+  /api/admin/access-log:
+    get:
+      security: [{staffBearer: []}]
+      description: Data steward or Admin; reading the journal is audited
+      parameters:
+        - {name: offset, in: query, schema: {type: integer, minimum: 0, default: 0}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+      responses:
+        '200': {description: Array with log_id, staff_id, table_name, record_ref, action, accessed_at, purpose; newest first}
+        '400': {description: Invalid pagination}
+        '401': {description: Unauthenticated}
+        '403': {description: Role forbidden}
+components:
+  securitySchemes:
+    staffBearer: {type: http, scheme: bearer, description: Opaque native staff token or explicitly configured external staff JWT}
+  parameters:
+    organisationId: {name: id, in: path, required: true, schema: {type: string, pattern: '^ORG-[0-9]{3}$'}}
+  requestBodies:
+    Organisation:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [name, serviceType, governorate, cost, languages]
+            properties:
+              name: {type: string, maxLength: 180}
+              serviceType: {type: string, enum: [ONCOLOGY, PSYCHOLOGY, LEGAL, FERTILITY, FINANCIAL, PEER_SUPPORT, PROSTHESES_WIGS, TRANSPORT, CNAM]}
+              governorate: {type: string}
+              contactPhone: {type: string, nullable: true, maxLength: 32}
+              address: {type: string, nullable: true, maxLength: 300}
+              cost: {type: string, enum: [FREE, COVERED_BY_CNAM, PAID, UNKNOWN]}
+              languages: {type: array, maxItems: 3, uniqueItems: true, items: {type: string, enum: [French, Darija, MSA]}}
+  schemas:
+    Organisation:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        serviceType: {type: string}
+        governorate: {type: string}
+        contactPhone: {type: string, nullable: true}
+        address: {type: string, nullable: true}
+        cost: {type: string}
+        languages: {type: array, items: {type: string}}
+        verifiedDate: {type: string, format: date, nullable: true}
+        verificationMethod: {type: string, nullable: true}
+        fictional: {type: boolean}
+        verificationDue: {type: boolean}
+    Page:
+      type: object
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Organisation'}}
+        total: {type: integer, format: int64}
+        page: {type: integer}
+        hasNext: {type: boolean}

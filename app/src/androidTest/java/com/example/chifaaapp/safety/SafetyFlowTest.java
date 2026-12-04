@@ -68,7 +68,7 @@ public class SafetyFlowTest {
     }
 
     private void connect() {
-        SafetySession.open("https://safety.invalid/","test-staff",new OkHttpClient.Builder()
+        SafetySession.open("https://safety.invalid/","test-staff","Safety reviewer",new OkHttpClient.Builder()
                 .addInterceptor(chain -> serve(chain.request())));
     }
 

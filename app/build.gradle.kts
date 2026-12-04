@@ -12,7 +12,7 @@ localSettings.getProperty("chifaa.buildDir")?.let { layout.buildDirectory.set(fi
 android {
     testOptions.animationsDisabled = true
     namespace = "com.example.chifaaapp"
-    buildFeatures { buildConfig = true }
+    buildFeatures { buildConfig = true; viewBinding = true }
     compileSdk {
         version = release(37)
     }
@@ -30,6 +30,10 @@ android {
         buildConfigField("String", "PATIENT_API", "\"$endpoint\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // These four cases are run by backend/tools/integration-ui/run.py with
+        // an isolated HTTPS backend and private per-run device fixtures.
+        testInstrumentationRunnerArguments["notAnnotation"] =
+            "com.example.chifaaapp.RequiresLiveBackend"
     }
 
     buildTypes {
@@ -41,12 +45,18 @@ android {
         }
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("androidx.room:room-runtime:2.7.2")
+    annotationProcessor("androidx.room:room-compiler:2.7.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel:2.9.4")
+    implementation("androidx.lifecycle:lifecycle-livedata:2.9.4")
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")

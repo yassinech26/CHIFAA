@@ -1,1 +1,2 @@
-CREATE TABLE organisations (org_id varchar(7) PRIMARY KEY);
+-- Parent table now supplied by the shared production migration.
+SELECT 1;

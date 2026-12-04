@@ -37,7 +37,7 @@ public class PhoneVault {
             return new String(cipher.doFinal(sealed,12,sealed.length-12),StandardCharsets.US_ASCII);
         } catch (GeneralSecurityException ex) { throw new IllegalStateException(ex); }
     }
-    byte[] encrypt(String phone) {
+    public byte[] encrypt(String phone) {
         try {
             byte[] iv = new byte[12];
             random.nextBytes(iv);

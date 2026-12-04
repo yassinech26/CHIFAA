@@ -17,6 +17,11 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        findViewById(R.id.open_directory).setOnClickListener(v -> startActivity(new android.content.Intent(this,
+                com.example.chifaaapp.directory.DirectoryActivity.class)));
+        findViewById(R.id.open_staff).setOnClickListener(v -> startActivity(new android.content.Intent(this,
+                com.example.chifaaapp.safety.SafetySession.isOpen() ? com.example.chifaaapp.staff.StaffHomeActivity.class
+                : com.example.chifaaapp.staff.StaffLoginActivity.class)));
         findViewById(R.id.open_review).setOnClickListener(v -> SafetyLauncher.open(this,
                 com.example.chifaaapp.clinicalreview.ContentListActivity.class));
         findViewById(R.id.open_safety).setOnClickListener(v -> SafetyLauncher.open(this));
@@ -35,7 +40,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onResume() {
         super.onResume();
-        findViewById(R.id.open_review).setVisibility(SafetyLauncher.available() ? View.VISIBLE : View.GONE);
-        findViewById(R.id.open_safety).setVisibility(SafetyLauncher.available() ? View.VISIBLE : View.GONE);
+        String role=com.example.chifaaapp.safety.SafetySession.role();
+        findViewById(R.id.open_review).setVisibility(SafetyLauncher.available() &&
+                ("Content team".equals(role)||"Clinical reviewer".equals(role)) ? View.VISIBLE : View.GONE);
+        findViewById(R.id.open_safety).setVisibility(SafetyLauncher.available() && "Safety reviewer".equals(role) ? View.VISIBLE : View.GONE);
     }
 }

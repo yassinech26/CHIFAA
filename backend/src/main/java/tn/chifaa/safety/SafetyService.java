@@ -12,16 +12,18 @@ import static org.springframework.http.HttpStatus.*;
 @Service
 class SafetyService {
     private final SafetyRepository events;
-    SafetyService(SafetyRepository events) { this.events = events; }
+    private final tn.chifaa.staff.StaffAudit audit;
+    SafetyService(SafetyRepository events,tn.chifaa.staff.StaffAudit audit) { this.events = events; this.audit=audit; }
 
     private void authorize(String staff, boolean lock) {
         if (!events.reviewer(staff, lock)) throw new ResponseStatusException(FORBIDDEN);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     List<SafetyEvent> list(String staff, String status, int offset, int limit) {
         authorize(staff, false);
         if (status != null && !SafetyPatch.STATUSES.contains(status)) throw new ResponseStatusException(BAD_REQUEST);
+        audit.record(staff,"safety_events","queue","Read","Safety review");
         return events.list(status, offset, limit);
     }
 
@@ -48,6 +50,8 @@ class SafetyService {
         if (reviewer == null && !status.equals("Open")) throw new ResponseStatusException(BAD_REQUEST);
         if (reviewer != null && (!sameReviewer || starting) && !events.reviewer(reviewer, true))
             throw new ResponseStatusException(BAD_REQUEST);
-        return events.update(id, status, reviewer, action, outcome, org);
+        SafetyEvent updated=events.update(id, status, reviewer, action, outcome, org);
+        audit.record(staff,"safety_events",id.toString(),"Update","Safety review");
+        return updated;
     }
 }

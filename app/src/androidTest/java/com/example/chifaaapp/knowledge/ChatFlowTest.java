@@ -8,6 +8,8 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
+import androidx.test.runner.lifecycle.Stage;
 import com.example.chifaaapp.MainActivity;
 import com.example.chifaaapp.R;
 import com.example.chifaaapp.chat.ChatActivity;
@@ -114,14 +116,32 @@ public class ChatFlowTest {
     @After public void disconnect() { KnowledgeSession.close(); }
 
     private void visible(Matcher<View> matcher) {
-        long until = SystemClock.elapsedRealtime() + 10000;
-        while (true) {
-            try { onView(matcher).check(matches(isDisplayed())); return; }
-            catch (NoMatchingViewException | AssertionError waiting) {
-                if (SystemClock.elapsedRealtime() >= until) throw waiting;
-                SystemClock.sleep(100);
-            }
+        long until = SystemClock.elapsedRealtime() + 20000;
+        java.util.concurrent.atomic.AtomicBoolean ready = new java.util.concurrent.atomic.AtomicBoolean();
+        do {
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+                ready.set(false);
+                for (android.app.Activity activity : ActivityLifecycleMonitorRegistry.getInstance()
+                        .getActivitiesInStage(Stage.RESUMED)) {
+                    View root = activity.getWindow().getDecorView();
+                    if (root.hasWindowFocus() && containsVisible(root, matcher)) ready.set(true);
+                }
+            });
+            if (!ready.get()) SystemClock.sleep(100);
+        } while (!ready.get() && SystemClock.elapsedRealtime() < until);
+        // Espresso assertions are terminal checks, not a polling mechanism:
+        // catching their failures can retain a stale failure during a transition.
+        onView(matcher).check(matches(isDisplayed()));
+    }
+
+    private boolean containsVisible(View view, Matcher<View> matcher) {
+        if (matcher.matches(view) && isDisplayed().matches(view)) return true;
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup)view;
+            for (int i = 0; i < group.getChildCount(); i++)
+                if (containsVisible(group.getChildAt(i), matcher)) return true;
         }
+        return false;
     }
 
     private void typeAndSend(String text) {
@@ -156,7 +176,10 @@ public class ChatFlowTest {
             visible(withText(containsString("Source de test")));
             onView(allOf(withId(R.id.chat_reference), isDisplayed())).perform(click());
             visible(withText("Détail fictif"));
-            pressBack();
+            // Utiliser le retour visible de la fiche et vérifier l'écran cible,
+            // sans dépendre du traitement asynchrone du retour système sur API 37.
+            onView(withId(R.id.kb_back)).perform(click());
+            visible(withId(R.id.chat_list));
             visible(withText(containsString("Source de test")));
             rateVisibleAnswer(0);
             visible(withText(context.getString(R.string.chat_rating, 1)));

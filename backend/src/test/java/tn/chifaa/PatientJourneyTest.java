@@ -20,17 +20,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@EnabledIfEnvironmentVariable(named="CHIFAA_TEST_DATABASE",matches="true")
-class PatientJourneyTest {
-    // A separate schema keeps the official catalog and any prior test runs intact.
-    private static final String SCHEMA="e1_test_"+UUID.randomUUID().toString().replace("-","");
-    @org.springframework.test.context.DynamicPropertySource
-    static void isolateSchema(org.springframework.test.context.DynamicPropertyRegistry properties) {
-        properties.add("spring.flyway.schemas",()->SCHEMA);
-        properties.add("spring.datasource.hikari.schema",()->SCHEMA);
-    }
+class PatientJourneyTest extends PostgresJwtTest {
     @Autowired MockMvc http;
     @Autowired ObjectMapper json;
     @Autowired JdbcTemplate db;

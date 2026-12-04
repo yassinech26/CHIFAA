@@ -24,6 +24,7 @@ import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
+@com.example.chifaaapp.RequiresLiveBackend
 public class B2DeviceTest {
     private JsonObject fixture;
     private final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();

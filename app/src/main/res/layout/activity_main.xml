@@ -12,6 +12,10 @@
         android:gravity="center"
         android:padding="@dimen/kb_margin">
 
+        <Button android:id="@+id/open_directory" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/e3_directory" />
+        <Button android:id="@+id/open_staff" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/e3_staff" />
         <Button
             android:id="@+id/open_patient"
             android:layout_width="wrap_content"
