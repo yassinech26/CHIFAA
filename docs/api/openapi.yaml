@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: CHIFAA integrated E2/E3 API
+  version: 1.0.0
+  description: Patient authentication and profile are documented in backend/README.md.
+paths:
+  /api/chat/sessions:
+    $ref: '../../backend/docs/openapi-chat.yaml#/paths/~1api~1chat~1sessions'
+  /api/chat/sessions/{id}/messages:
+    $ref: '../../backend/docs/openapi-chat.yaml#/paths/~1api~1chat~1sessions~1{id}~1messages'
+  /api/chat/messages/{id}/feedback:
+    $ref: '../../backend/docs/openapi-chat.yaml#/paths/~1api~1chat~1messages~1{id}~1feedback'
+  /api/admin/kb:
+    $ref: '../../backend/docs/openapi-clinicalreview.yaml#/paths/~1api~1admin~1kb'
+  /api/admin/kb/{id}:
+    $ref: '../../backend/docs/openapi-clinicalreview.yaml#/paths/~1api~1admin~1kb~1{id}'
+  /api/admin/kb/{id}/versions:
+    $ref: '../../backend/docs/openapi-clinicalreview.yaml#/paths/~1api~1admin~1kb~1{id}~1versions'
+  /api/kb:
+    $ref: '../../backend/docs/openapi-kb.yaml#/paths/~1api~1kb'
+  /api/kb/{id}:
+    $ref: '../../backend/docs/openapi-kb.yaml#/paths/~1api~1kb~1{id}'
+  /api/admin/safety-events:
+    $ref: '../../backend/docs/openapi-safety.yaml#/paths/~1api~1admin~1safety-events'
+  /api/admin/safety-events/{id}:
+    $ref: '../../backend/docs/openapi-safety.yaml#/paths/~1api~1admin~1safety-events~1{id}'
+  /api/staff/login:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1staff~1login'
+  /api/staff/logout:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1staff~1logout'
+  /api/organisations:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1organisations'
+  /api/organisations/{id}:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1organisations~1{id}'
+  /api/admin/organisations:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1admin~1organisations'
+  /api/admin/organisations/{id}:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1admin~1organisations~1{id}'
+  /api/admin/organisations/{id}/verify:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1admin~1organisations~1{id}~1verify'
+  /api/admin/organisations/statistics:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1admin~1organisations~1statistics'
+  /api/admin/safety-events/statistics:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1admin~1safety-events~1statistics'
+  /api/admin/access-log:
+    $ref: '../../backend/docs/openapi-staff-directory.yaml#/paths/~1api~1admin~1access-log'

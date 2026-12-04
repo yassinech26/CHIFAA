@@ -1,0 +1,12 @@
+<resources>
+    <string name="staff_otp">رمز التحقق بخطوتين إن كان مفعّلاً</string>
+    <string name="staff_directory_stats">حالة دليل الخدمات</string>
+    <string name="staff_safety_stats">إحصاءات التنبيهات</string>
+    <string name="staff_audit">سجل الوصول</string>
+    <string name="staff_audit_recent">آخر 50 عملية وصول</string>
+    <string name="staff_small_group">محجوب: أقل من 5 أشخاص</string>
+    <string name="staff_open">مفتوح</string>
+    <string name="staff_progress">قيد المعالجة</string>
+    <string name="staff_resolved">تم الحل</string>
+    <string name="staff_closed">مغلق</string>
+</resources>

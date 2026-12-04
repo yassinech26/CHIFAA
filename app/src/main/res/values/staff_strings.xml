@@ -1,0 +1,12 @@
+<resources>
+    <string name="staff_otp">Code de double authentification, si activée</string>
+    <string name="staff_directory_stats">État de l’annuaire</string>
+    <string name="staff_safety_stats">Statistiques des alertes</string>
+    <string name="staff_audit">Journal d’accès</string>
+    <string name="staff_audit_recent">50 derniers accès</string>
+    <string name="staff_small_group">Masqué : moins de 5 personnes</string>
+    <string name="staff_open">Ouvert</string>
+    <string name="staff_progress">En cours</string>
+    <string name="staff_resolved">Résolu</string>
+    <string name="staff_closed">Clos</string>
+</resources>
