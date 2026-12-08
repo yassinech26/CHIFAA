@@ -41,6 +41,16 @@ public abstract class LocalActivity extends AppCompatActivity {
         ui.list.setLayoutManager(new LinearLayoutManager(this));
         ui.list.setAdapter(cards);
         ui.toolbar.setTitle(title());
+        ui.toolbar.post(() -> {
+            for (int i = 0; i < ui.toolbar.getChildCount(); i++) {
+                if (ui.toolbar.getChildAt(i) instanceof TextView) {
+                    TextView title = (TextView) ui.toolbar.getChildAt(i);
+                    title.setSingleLine(false);
+                    title.setMaxLines(Integer.MAX_VALUE);
+                    title.setEllipsize(null);
+                }
+            }
+        });
         {
             ui.toolbar.setNavigationIcon(R.drawable.e3_back);
             ui.toolbar.setNavigationContentDescription(R.string.e3_back);
@@ -100,21 +110,32 @@ public abstract class LocalActivity extends AppCompatActivity {
         button.setMinHeight(dim(R.dimen.e3_touch));
         button.setCornerRadius(dim(R.dimen.e3_button_radius));
         button.setAllCaps(false);
+        button.setSingleLine(false);
+        button.setMaxLines(Integer.MAX_VALUE);
+        if (label == R.string.e3_detail || label == R.string.e3_reset || label == R.string.e3_refresh
+                || label == R.string.e3_logout) {
+            button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.ui_secondary_fill));
+            button.setTextColor(ContextCompat.getColorStateList(this, R.color.ui_secondary_text));
+        }
         button.setOnClickListener(v -> action.run());
-        container.addView(button);
+        var params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dim(R.dimen.e3_gap);
+        container.addView(button, params);
         return button;
     }
 
     protected EditText input(LinearLayout container, int label, int inputType, String value) {
-        var box = new com.google.android.material.textfield.TextInputLayout(this,null,
-                com.google.android.material.R.attr.textInputOutlinedStyle);
+        var box = new com.google.android.material.textfield.TextInputLayout(this);
         box.setHint(getString(label));
         var input = new com.google.android.material.textfield.TextInputEditText(box.getContext());
         input.setInputType(inputType);
         input.setMinHeight(dim(R.dimen.e3_touch));
+        input.setBackground(null);
         input.setText(value);
         box.addView(input);
-        container.addView(box);
+        var params = new LinearLayout.LayoutParams(-1, -2);
+        params.bottomMargin = dim(R.dimen.e3_gap);
+        container.addView(box, params);
         return input;
     }
 
@@ -126,7 +147,7 @@ public abstract class LocalActivity extends AppCompatActivity {
         var adapter = new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,values);
         spinner.setAdapter(adapter);
         spinner.setSelection(Math.max(0,selected));
-        container.addView(spinner);
+        container.addView(spinner, new LinearLayout.LayoutParams(-1, -2));
         return spinner;
     }
 
@@ -134,9 +155,11 @@ public abstract class LocalActivity extends AppCompatActivity {
         var view = new TextView(this);
         view.setText(value);
         view.setTextColor(color(R.color.text_primary));
-        view.setTextSize(title ? 18 : 16);
+        view.setTextAppearance(title ? R.style.ChifaaSubtitle : R.style.ChifaaBody);
         if (title) ViewCompat.setAccessibilityHeading(view,true);
-        container.addView(view);
+        var params = new LinearLayout.LayoutParams(-1, -2);
+        params.bottomMargin = dim(R.dimen.e3_gap);
+        container.addView(view, params);
         return view;
     }
 
@@ -171,7 +194,9 @@ public abstract class LocalActivity extends AppCompatActivity {
             params.bottomMargin = dim(R.dimen.e3_gap);
             card.setLayoutParams(params);
             card.setRadius(dim(R.dimen.e3_card_radius));
-            card.setCardElevation(1);
+            card.setCardElevation(0);
+            card.setStrokeColor(color(R.color.outline));
+            card.setStrokeWidth(dim(R.dimen.ui_stroke));
             card.setCardBackgroundColor(color(R.color.surface));
             var body = new LinearLayout(parent.getContext());
             body.setOrientation(LinearLayout.VERTICAL);

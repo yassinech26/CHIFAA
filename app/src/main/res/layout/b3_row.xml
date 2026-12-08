@@ -4,8 +4,8 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:minHeight="@dimen/kb_target"
-    android:padding="@dimen/kb_gap"
-    android:background="@color/kb_surface">
+    android:padding="@dimen/ui_card_inset"
+    android:background="@drawable/ui_card">
     <TextView
         android:id="@+id/b3_row_title"
         style="@style/KbSubtitle"

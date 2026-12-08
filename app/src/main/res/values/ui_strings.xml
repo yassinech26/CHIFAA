@@ -1,0 +1,13 @@
+<resources>
+    <string name="ui_home_title">À vos côtés,\nà votre rythme.</string>
+    <string name="ui_home_intro">Des informations, des ressources et un espace pour vous accompagner au quotidien.</string>
+    <string name="ui_explore">Pour vous accompagner</string>
+    <string name="ui_staff_section">Espace professionnel</string>
+    <string name="ui_library_intro">Retrouvez vos fiches et les informations qui vous intéressent.</string>
+    <string name="ui_login_intro">Retrouvez votre espace avec votre numéro de téléphone.</string>
+    <string name="ui_register_intro">Quelques informations pour préparer votre espace.</string>
+    <string name="ui_profile_section">Votre parcours</string>
+    <string name="ui_account_section">Votre compte</string>
+    <string name="ui_staff_intro">Connectez-vous pour accéder aux outils de votre équipe.</string>
+    <string name="ui_search_label">Rechercher une fiche</string>
+</resources>

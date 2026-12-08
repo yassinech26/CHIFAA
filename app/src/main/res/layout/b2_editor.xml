@@ -11,7 +11,7 @@
         android:orientation="vertical"
         android:paddingStart="@dimen/kb_margin"
         android:paddingEnd="@dimen/kb_margin"
-        android:paddingTop="@dimen/kb_gap"
+        android:paddingTop="@dimen/ui_card_inset"
         android:paddingBottom="@dimen/kb_gap">
         <TextView
             android:id="@+id/b2_heading"
@@ -25,14 +25,14 @@
             android:orientation="horizontal">
             <Button
                 android:id="@+id/b2_back"
-                style="@style/KbButton"
-                android:layout_width="wrap_content"
+                style="@style/ChifaaSecondary"
+                android:layout_width="0dp" android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:text="@string/b2_back" />
             <Button
                 android:id="@+id/b3_reload"
-                style="@style/KbButton"
-                android:layout_width="wrap_content"
+                style="@style/ChifaaSecondary"
+                android:layout_width="0dp" android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:text="@string/kb_retry" />
         </LinearLayout>
@@ -40,7 +40,7 @@
             layout="@layout/b3_feedback" />
         <Button
             android:id="@+id/b2_recover"
-            style="@style/KbButton"
+            style="@style/ChifaaSecondary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/b2_history" />

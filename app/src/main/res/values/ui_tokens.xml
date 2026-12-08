@@ -1,0 +1,11 @@
+<resources>
+    <dimen name="ui_page">20dp</dimen><dimen name="ui_space">8dp</dimen>
+    <dimen name="ui_section">24dp</dimen><dimen name="ui_card_inset">16dp</dimen>
+    <dimen name="ui_field_inset">16dp</dimen><dimen name="ui_field_vertical">14dp</dimen>
+    <dimen name="ui_control">56dp</dimen><dimen name="ui_touch">48dp</dimen>
+    <dimen name="ui_radius">20dp</dimen><dimen name="ui_control_radius">14dp</dimen>
+    <dimen name="ui_title">28sp</dimen><dimen name="ui_subtitle">19sp</dimen>
+    <dimen name="ui_body">16sp</dimen><dimen name="ui_caption">14sp</dimen>
+    <dimen name="ui_stroke">1dp</dimen><dimen name="ui_icon">24dp</dimen>
+    <bool name="ui_light_system_bars">true</bool>
+</resources>
