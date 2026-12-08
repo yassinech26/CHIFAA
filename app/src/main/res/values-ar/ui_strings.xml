@@ -1,0 +1,13 @@
+<resources>
+    <string name="ui_home_title">إلى جانبك،\nعلى إيقاعك.</string>
+    <string name="ui_home_intro">معلومات وموارد وفضاء لمرافقتك في حياتك اليومية.</string>
+    <string name="ui_explore">لمرافقتك</string>
+    <string name="ui_staff_section">الفضاء المهني</string>
+    <string name="ui_library_intro">ابحثي عن البطاقات والمعلومات التي تهمّك.</string>
+    <string name="ui_login_intro">ادخلي إلى فضائك باستخدام رقم هاتفك.</string>
+    <string name="ui_register_intro">بعض المعلومات لإعداد فضائك.</string>
+    <string name="ui_profile_section">مسارك</string>
+    <string name="ui_account_section">حسابك</string>
+    <string name="ui_staff_intro">سجّلي الدخول للوصول إلى أدوات فريقك.</string>
+    <string name="ui_search_label">البحث عن بطاقة</string>
+</resources>

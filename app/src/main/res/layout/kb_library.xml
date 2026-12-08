@@ -1,6 +1,8 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/kb_root" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/kb_margin">
         <TextView android:id="@+id/kb_heading" style="@style/KbTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/kb_library" />
+        <TextView style="@style/ChifaaCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_library_intro" android:layout_marginBottom="@dimen/ui_card_inset" />
+        <TextView style="@style/ChifaaBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_search_label" android:labelFor="@id/kb_keyword" />
         <EditText android:id="@+id/kb_keyword" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/kb_target"
             android:hint="@string/kb_keyword" android:inputType="text" android:maxLength="200" android:singleLine="true" />
         <EditText android:id="@+id/kb_topic" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/kb_target"
@@ -11,6 +13,6 @@
         <com.google.android.material.button.MaterialButton android:id="@+id/kb_apply" style="@style/KbButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/kb_apply" />
         <TextView android:id="@+id/kb_status" style="@style/KbBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite"/>
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/kb_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/kb_more" style="@style/KbButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/kb_more" android:visibility="gone"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/kb_more" style="@style/ChifaaSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/kb_more" android:visibility="gone"/>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

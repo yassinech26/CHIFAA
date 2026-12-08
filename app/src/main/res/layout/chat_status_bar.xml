@@ -4,6 +4,6 @@
         android:contentDescription="@string/chat_loading" />
     <TextView android:id="@+id/chat_status" style="@style/KbNotice"
         android:layout_width="match_parent" android:layout_height="wrap_content"  android:accessibilityLiveRegion="polite" android:visibility="gone" />
-    <Button android:id="@+id/chat_retry" style="@style/KbButton"
+    <Button android:id="@+id/chat_retry" style="@style/ChifaaSecondary"
         android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chat_retry" android:visibility="gone" />
 </LinearLayout>

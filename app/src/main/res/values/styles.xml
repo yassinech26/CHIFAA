@@ -1,10 +1,5 @@
 <resources>
-    <style name="PatientTheme" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/patient_primary</item>
-        <item name="colorOnPrimary">@color/patient_surface</item>
-        <item name="colorSurface">@color/patient_background</item>
-        <item name="android:windowLightStatusBar">true</item>
-    </style>
+    <style name="PatientTheme" parent="ChifaaTheme" />
     <style name="PatientGroup">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -16,7 +11,7 @@
         <item name="android:paddingTop">@dimen/patient_large_space</item>
         <item name="android:paddingBottom">@dimen/patient_large_space</item>
     </style>
-    <style name="PatientBody">
+    <style name="PatientBody" parent="ChifaaBody">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">@dimen/patient_body</item>
@@ -24,15 +19,18 @@
         <item name="android:layout_marginTop">@dimen/patient_space</item>
     </style>
     <style name="PatientLabel" parent="PatientBody">
+        <item name="android:layout_marginTop">@dimen/ui_card_inset</item>
         <item name="android:textStyle">bold</item>
     </style>
     <style name="PatientTitle" parent="PatientLabel">
+        <item name="android:layout_marginBottom">@dimen/ui_card_inset</item><item name="android:accessibilityHeading">true</item>
         <item name="android:textSize">@dimen/patient_title</item>
     </style>
-    <style name="PatientField" parent="PatientBody">
+    <style name="PatientField" parent="ChifaaField">
+        <item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/patient_target</item>
     </style>
-    <style name="PatientButton" parent="Widget.Material3.Button">
+    <style name="PatientButton" parent="ChifaaButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/patient_target</item>
@@ -40,7 +38,8 @@
         <item name="android:layout_marginTop">@dimen/patient_space</item>
     </style>
     <style name="PatientSecondary" parent="PatientButton">
-        <item name="backgroundTint">@color/patient_light</item>
-        <item name="android:textColor">@color/patient_primary</item>
+        <item name="backgroundTint">@color/ui_secondary_fill</item>
+        <item name="android:textColor">@color/ui_secondary_text</item>
     </style>
+    <style name="PatientSpinner" parent="ChifaaSpinner"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item></style>
 </resources>

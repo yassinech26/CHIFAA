@@ -1,54 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="@dimen/kb_margin">
-
-        <Button android:id="@+id/open_directory" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/e3_directory" />
-        <Button android:id="@+id/open_staff" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/e3_staff" />
-        <Button
-            android:id="@+id/open_patient"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/open_patient" />
-
-        <Button
-            android:id="@+id/open_library"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/kb_library" />
-
-        <Button
-            android:id="@+id/open_chat"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/kb_gap"
-            android:text="@string/chat_title" />
-
-        <Button
-            android:id="@+id/open_safety"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/kb_gap"
-            android:visibility="gone"
-            android:text="@string/b3_queue" />
-
-        <Button
-            android:id="@+id/open_review"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/kb_gap"
-            android:visibility="gone"
-            android:text="@string/b2_list" />
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/ui_page">
+        <TextView style="@style/ChifaaSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textColor="@color/primary" android:layout_marginBottom="@dimen/ui_section" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/ui_hero" android:padding="@dimen/ui_section" android:layout_marginBottom="@dimen/ui_section">
+            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ui_ribbon"
+                android:contentDescription="@null" android:importantForAccessibility="no" android:layout_marginBottom="@dimen/ui_card_inset" />
+            <TextView style="@style/ChifaaTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_home_title" />
+            <TextView style="@style/ChifaaBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_home_intro" android:layout_marginBottom="@dimen/ui_card_inset" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/open_patient" style="@style/ChifaaButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_patient" app:icon="@drawable/ui_arrow" app:iconGravity="end" />
+        </LinearLayout>
+        <TextView style="@style/ChifaaSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_explore" android:layout_marginBottom="@dimen/ui_space" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/open_library" style="@style/ChifaaNavigation" android:text="@string/kb_library" app:icon="@drawable/ui_book" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/open_chat" style="@style/ChifaaNavigation" android:text="@string/chat_title" app:icon="@drawable/ui_chat" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/open_directory" style="@style/ChifaaNavigation" android:text="@string/e3_directory" app:icon="@drawable/ui_pin" />
+        <TextView style="@style/ChifaaCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ui_staff_section" android:layout_marginTop="@dimen/ui_section" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/open_staff" style="@style/ChifaaTextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/e3_staff" app:icon="@drawable/ui_shield" />
+        <Button android:id="@+id/open_safety" style="@style/ChifaaNavigation" android:visibility="gone" android:text="@string/b3_queue" />
+        <Button android:id="@+id/open_review" style="@style/ChifaaNavigation" android:visibility="gone" android:text="@string/b2_list" />
     </LinearLayout>
 </ScrollView>
